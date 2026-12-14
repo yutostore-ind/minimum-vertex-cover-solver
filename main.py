@@ -142,6 +142,9 @@ def _mcq_component(adj, comp, size):
                 blocked |= adj[v] | BIT[v]
         p0 = comp
 
+    ca_local = ca
+    bit_local = BIT
+
     def expand(sz, p_set):
         nonlocal best
         order = []
@@ -160,17 +163,17 @@ def _mcq_component(adj, comp, size):
                 cap(color)
                 p &= ~lsb
                 avail &= ~lsb
-                avail &= ~ca[v]
+                avail &= ~ca_local[v]
         for i in range(len(order) - 1, -1, -1):
             if sz + colors[i] <= best:
                 return
             v = order[i]
-            new_p = p_set & ca[v]
+            new_p = p_set & ca_local[v]
             if new_p:
                 expand(sz + 1, new_p)
             elif sz + 1 > best:
                 best = sz + 1
-            p_set &= ~BIT[v]
+            p_set &= ~bit_local[v]
 
     expand(0, p0)
     return best
